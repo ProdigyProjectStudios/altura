@@ -120,27 +120,41 @@ export function StaggerItem({ children, className = "" }: { children: ReactNode;
 
 export function ScrollProgress() {
   const [progress, setProgress] = useState(0);
+  const frameRef = useRef<number | null>(null);
 
   useEffect(() => {
     const updateProgress = () => {
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0);
+      if (frameRef.current !== null) return;
+
+      frameRef.current = requestAnimationFrame(() => {
+        frameRef.current = null;
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const nextProgress = scrollableHeight > 0
+          ? Math.min(100, Math.max(0, (window.scrollY / scrollableHeight) * 100))
+          : 0;
+        setProgress(nextProgress);
+      });
     };
 
     updateProgress();
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress);
+
     return () => {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
+      if (frameRef.current !== null) {
+        cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
+      }
     };
   }, []);
 
   return (
     <div className="fixed inset-x-0 top-0 z-[60] h-px bg-white/10" aria-hidden="true">
       <div
-        className="h-full bg-luxury-gold shadow-[0_0_12px_rgba(255,209,0,0.85)] transition-[width] duration-150"
-        style={{ width: `${progress}%` }}
+        className="h-full origin-left bg-luxury-gold shadow-[0_0_12px_rgba(255,209,0,0.85)] will-change-transform"
+        style={{ transform: `scaleX(${progress / 100})` }}
       />
     </div>
   );
