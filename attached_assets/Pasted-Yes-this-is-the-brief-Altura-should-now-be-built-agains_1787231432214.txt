@@ -1,0 +1,88 @@
+Yes — **this is the brief Altura should now be built against.** And the key is: **don’t make Altura look like a generic hospitality app. Make it look like proof that you can do the exact FDE job they’re hiring for.**
+
+### What Altura should prove
+
+The client wants someone who can:
+
+**business problem → identify workflow → build AI solution → integrate it → deploy it → prove commercial value**
+
+So Altura should visibly demonstrate that entire chain.
+
+### Strongest hospitality use case
+
+Build one **end-to-end operational workflow** extremely well:
+
+**Guest / operational request comes in → AI understands it → gathers context → decides next actions → executes across systems → escalates when needed → tracks outcome + ROI.**
+
+Example:
+
+> Guest reports a room/service problem → Altura classifies severity → identifies hotel/booking → checks relevant data → creates maintenance/service task → routes to correct team → drafts/responds to guest → monitors SLA → escalates if unresolved → records resolution.
+
+That single flow demonstrates **LLMs + agents + APIs + workflow automation + integrations + HITL + production reliability**.
+
+### Altura needs these 5 things
+
+1. **Workflow Command Center**
+   - live cases/tasks
+   - status
+   - priority
+   - assigned team
+   - AI actions
+   - human approvals
+
+2. **AI Agent / Orchestration Layer**
+   - classify requests
+   - extract structured data
+   - reason about next action
+   - call tools/APIs
+   - multi-step workflows
+
+3. **Real integration architecture**
+   Even if some connectors are simulated:
+   - PMS / booking system
+   - CRM
+   - ticketing/maintenance
+   - email
+   - Teams/Slack
+   - internal APIs
+
+   Make the **adapter/tool architecture real**, so swapping a mock PMS for Marriott/Hilton/etc. APIs is obvious.
+
+4. **Enterprise controls**
+   This will matter enormously for a 125+ country organisation:
+   - HITL approval
+   - permissions
+   - audit trail
+   - confidence scores
+   - retries/failure handling
+   - workflow history
+   - observability
+
+5. **VALUE DASHBOARD — critically important**
+   Because their wording literally says **“build it and prove the value.”**
+
+   Show:
+   - % requests automated
+   - average resolution time
+   - human minutes saved
+   - SLA improvement
+   - escalation reduction
+   - estimated cost saving
+   - volume handled
+   - AI success/failure rate
+
+### The positioning
+
+When Joshua/client sees Altura, the reaction you want is:
+
+**“He has already built the kind of system we want this Forward Deployed Engineer to create inside our business.”**
+
+Not:
+
+**“He made a hospitality demo.”**
+
+That distinction is huge.
+
+And given the role is **€600/day for 6+ months**, I would absolutely optimise Altura specifically around **hospitality operations + measurable workflow automation** right now. This could become an extremely strong proof asset for that conversation. 
+
+Altura will be most persuasive when its hospitality workflow is evaluated against the role’s core proof points, especially :chatgpt-content-reference{index="1"}, rather than feature count alone.

@@ -1,0 +1,3 @@
+- [PostgreSQL driver compatibility](postgresql-driver-compatibility.md) — this project’s managed PostgreSQL must use the node-postgres adapter, not Neon HTTP.
+- [Operations handoff safety](operations-handoff-safety.md) — provider failures must remain auditable while a local fallback keeps approved guest work visible.
+- [Operations authorization](operations-authorization.md) — approvals and guest-operation data require a verified server-side staff session and an atomic claim.

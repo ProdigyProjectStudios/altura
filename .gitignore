@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.cache/
+.local/
+.upm/
+.agents/
+tmp/
+attached_assets/
+server/public/
+*.log
+*.tar.gz
+*.zip
+.DS_Store
+.env
+.env.*
+!.env.example
+vite.config.ts.*
