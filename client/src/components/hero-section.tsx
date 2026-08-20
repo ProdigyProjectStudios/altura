@@ -17,6 +17,7 @@ export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [slideDirection, setSlideDirection] = useState<'next' | 'prev'>('next');
+  const [isContentVisible, setIsContentVisible] = useState(false);
 
   const scrollToRooms = () => {
     const element = document.getElementById("rooms");
@@ -55,6 +56,13 @@ export default function HeroSection() {
     return () => clearInterval(interval);
   }, [currentSlide, isPlaying]);
 
+  useEffect(() => {
+    setIsContentVisible(false);
+    const frame = requestAnimationFrame(() => setIsContentVisible(true));
+
+    return () => cancelAnimationFrame(frame);
+  }, [currentSlide]);
+
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden group">
       {/* Background Images with Enhanced Transitions */}
@@ -84,35 +92,41 @@ export default function HeroSection() {
 
       {/* Content Container with Luxury Typography */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
-        <div key={heroSlides[currentSlide]?.id} className="text-center text-white max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div
+          className={`text-center text-white max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 transition-[opacity,transform] duration-700 ease-out ${
+            isContentVisible
+              ? "opacity-100 translate-x-0 translate-y-0"
+              : `opacity-0 ${slideDirection === "next" ? "translate-x-5" : "-translate-x-5"} translate-y-2`
+          }`}
+        >
           {/* Luxury Badge */}
           <div className="mb-6">
-            <div className="inline-block bg-luxury-gold/20 backdrop-blur-md border border-luxury-gold/40 rounded-full px-8 py-3 text-luxury-gold text-xs sm:text-sm font-medium tracking-[0.3em] uppercase animate-slide-in-down">
+            <div className="inline-block bg-luxury-gold/20 backdrop-blur-md border border-luxury-gold/40 rounded-full px-8 py-3 text-luxury-gold text-xs sm:text-sm font-medium tracking-[0.3em] uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
               {heroSlides[currentSlide]?.amenity || 'Luxury Amenities'}
             </div>
           </div>
           
           {/* Main Title with Consistent Typography */}
-          <div className="mb-6 h-40 flex flex-col justify-center animate-fade-in-up">
-            <div className="text-white/90 text-2xl sm:text-3xl md:text-4xl font-light tracking-[0.1em] mb-4 font-serif h-12 flex items-center justify-center">
+          <div className="mb-6 h-40 flex flex-col justify-center">
+            <div className="text-luxury-gold text-2xl sm:text-3xl md:text-4xl font-light tracking-[0.1em] mb-4 font-serif h-12 flex items-center justify-center drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
               {heroSlides[currentSlide]?.subtitle || 'Luxury Experience'}
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-thin leading-none tracking-[0.15em] font-serif h-20 flex items-center justify-center">
-              <span className="bg-gradient-to-r from-white via-luxury-gold to-white bg-clip-text text-transparent uppercase">
+              <span className="bg-gradient-to-r from-luxury-gold via-yellow-100 to-luxury-gold bg-clip-text text-transparent uppercase drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
                 {heroSlides[currentSlide]?.title || 'Welcome'}
               </span>
             </h1>
           </div>
           
           {/* Luxury Tagline */}
-          <div className="mb-8 animate-fade-in-up" style={{ animationDelay: "120ms" }}>
-            <p className="text-lg sm:text-xl md:text-2xl font-light max-w-4xl mx-auto leading-relaxed text-white/85 tracking-wide font-serif italic">
+          <div className="mb-8">
+            <p className="text-lg sm:text-xl md:text-2xl font-light max-w-4xl mx-auto leading-relaxed text-luxury-gold tracking-wide font-serif italic drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
               {getBrandTagline()}
             </p>
           </div>
           
           {/* Luxury Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center animate-fade-in-up" style={{ animationDelay: "220ms" }}>
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
             <button 
               onClick={scrollToRooms}
               className="bg-luxury-gold text-black px-10 py-4 text-base sm:text-lg font-semibold rounded-none hover:bg-yellow-400 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl backdrop-blur-sm w-full sm:w-auto min-w-[220px] tracking-[0.1em] uppercase font-sans border-2 border-luxury-gold"
