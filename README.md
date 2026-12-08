@@ -1,3 +1,23 @@
+<div align="center">
+
+**HOSPITALITY · GUEST OPERATIONS · HUMAN APPROVAL**
+
+# Altura
+
+### From guest request to a reviewable operational decision.
+
+[Explore the demo](https://altura.digitalprodigy.dev) · [Architecture](docs/architecture.md) · [AI operations](#ai-operations-workflow) · [Production boundaries](#known-limitations-and-production-boundaries)
+
+</div>
+
+| **REQUEST** | **REVIEW** | **HANDOFF** |
+| :--- | :--- | :--- |
+| A guest message enters a structured triage workflow. | Staff inspect and approve or reject the proposed action. | Approved work is recorded and sent to Slack or an audited local fallback. |
+
+Altura is a portfolio prototype. Its payment UI and room inventory have documented production limitations.
+
+---
+
 # Altura
 
 Altura is a full-stack hospitality operations prototype that combines a hotel booking experience with an approval-gated AI operations workflow. It is designed as a technical case study: a guest request can be classified, enriched with reservation context, proposed to staff, executed through a narrow allowlist, handed off to a team channel, and retained as audit evidence.
